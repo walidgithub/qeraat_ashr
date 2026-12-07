@@ -147,10 +147,23 @@ class QiraatDifference {
     this.matnReference,
   });
 
+  /// The variant [rawiId] reads at this difference.
+  ///
+  /// Throws a [StateError] when the data maps no variant to [rawiId]. A missing
+  /// mapping is a data bug, and falling back to another variant would show one
+  /// rawi's reading as another's, which is never acceptable for Quranic text.
+  /// Every difference must map all twenty rawis; that is enforced by
+  /// test/data/sample_qiraat_data_test.dart.
   ReadingVariant variantForRawi(String rawiId) {
-    return variants.firstWhere(
-      (v) => v.includesRawi(rawiId),
-      orElse: () => variants.first,
+    for (final variant in variants) {
+      if (variant.includesRawi(rawiId)) {
+        return variant;
+      }
+    }
+    throw StateError(
+      'QiraatDifference "$id" (surah $surahNumber, ayah $ayahNumber, '
+      'word "$referenceWord") has no reading variant for rawi "$rawiId". '
+      'Every difference must map all twenty rawis.',
     );
   }
 
