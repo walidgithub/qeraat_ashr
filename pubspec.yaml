@@ -1,5 +1,5 @@
 name: qiraat_ashr_app
-description: "A new Flutter project."
+description: "تطبيق مصحف يعرض القراءات العشر المتواترة (الشاطبية والدرة) بهامش جانبي يشرح كل موضع خلاف بين الرواة. A Flutter Mushaf reader for the ten canonical Qira'at with a side margin explaining each reading difference."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
